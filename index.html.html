@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首爾 5 天 4 夜｜12/3–12/7</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg1:#e6f2fb;--bg2:#fbfdff;--card:#fff;--ink:#1b2b3d;--sub:#60758a;--line:#cfe0ee;--blue:#1d7fc4;--head:#17557f;--red:#d9643a;--wb:#fff6dc;--wi:#8a5a00;--chip:#eef4f9;--okb:#dff3e6;--oki:#1f6b3a}
+@media (prefers-color-scheme:dark){:root{--bg1:#0e1a26;--bg2:#101822;--card:#16222f;--ink:#e6eef6;--sub:#93a8bc;--line:#28394b;--blue:#58b0ee;--head:#8cc9f5;--red:#ff9b72;--wb:#3a3017;--wi:#f2c86b;--chip:#1e2d3d;--okb:#17382a;--oki:#7fd9a3}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2) 320px) var(--bg2);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.55;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.hero{max-width:600px;margin:0 auto;padding:26px 18px 8px}
+.hero h1{margin:0;font-size:1.6rem;color:var(--head)}
+.hero p{margin:2px 0 0;color:var(--sub);font-size:.92rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg1) 90%,transparent);backdrop-filter:blur(8px)}
+nav div{display:flex;gap:8px;max-width:600px;margin:0 auto;padding:10px 18px;overflow-x:auto}
+nav button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;padding:6px 14px;border-radius:999px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main{max-width:600px;margin:0 auto;padding:12px 18px 40px}
+section{display:none}section.on{display:block}
+h2{margin:6px 0 12px;font-size:1.1rem;color:var(--head)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(23,85,127,.06)}
+.card h3{margin:0;font-size:1rem}
+.m{color:var(--sub);font-size:.85rem;margin-top:2px}
+.card p{margin:8px 0 0;font-size:.9rem}
+.pill{display:inline-block;font-size:.75rem;padding:1px 9px;border-radius:999px;background:var(--chip);color:var(--head);margin-right:6px}
+.tag{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--wb);color:var(--wi);margin-left:6px;vertical-align:middle}
+.tag.ok{background:var(--okb);color:var(--oki)}
+a{color:var(--blue)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";color:var(--sub);transition:transform .2s}
+details[open] summary::after{transform:rotate(180deg)}
+ol{list-style:none;margin:0;padding:4px 16px 14px 34px;position:relative}
+ol::before{content:"";position:absolute;left:21px;top:8px;bottom:22px;width:2px;background:var(--line)}
+li{position:relative;padding:0 0 14px 10px}
+li::before{content:"";position:absolute;left:-18px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
+li.meal::before{background:var(--red);border-color:var(--red)}
+li.end::before{background:var(--head);border-color:var(--head)}
+.t{display:inline-block;font-size:.78rem;color:var(--blue);font-weight:700;margin-right:6px}
+.d{display:block;font-size:.84rem;color:var(--sub)}
+.warn{background:var(--wb);color:var(--wi);border-radius:10px;padding:10px 12px;font-size:.86rem;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="hero"><h1>🇰🇷 首爾 5 天 4 夜</h1><p>2026/12/3（四）– 12/7（一）</p></div>
+<nav><div role="tablist" id="tabs"></div></nav>
+<main id="main"></main>
+<script>
+var U='<span class="tag">未預約</span>',OK='<span class="tag ok">已預約</span>',STAY='서울특별시 양천구 신정동 929-12';
+// [時間, 圖示, 名稱, 類型(m餐/e終點), 備註, 地址]
+var days=[
+{t:'Day 1｜12/3（四）出發・抵達首爾',icon:'✈️',open:1,items:[
+['06:15','🚄','高雄上車（童）'],
+['07:25','🚄','台中上車（薇、秀）'],
+['08:08','🚉','抵達桃園高鐵站'],
+['08:30','🛫','桃園機場會合（韋心）'],
+['11:05','✈️','桃園機場 T2 起飛','','14:40 抵達仁川機場 T2'],
+['約15:30','🚐','出仁川機場，KKday 九人座包車'+OK,'','已付全額'],
+['','🏠','民宿放行李','','',STAY],
+['19:00','🥓','晚餐｜양화돌판삼겹'+OK,'m','紫線梧木橋站 1 號出口，再走 300 公尺'],
+['','🛏️','回民宿休息，附近逛逛','e']]},
+{t:'Day 2｜12/4（五）韓服・北村・三清洞',icon:'🏯',items:[
+['','🥐','早餐｜respirerbakery（景福宮站 3 號出口）','m','','서울 종로구 효자로13길 40-7'],
+['12:00','👘','旋律韓服 到店'+OK],
+['13:30','📸','韓服開拍'],
+['下午（可選）','🏘️','① 北村韓屋村（文創小物）','','10:00–17:00；地鐵 3 號線安國站；八景見「北村八景」分頁'],
+['','🥯','② LONDON BAGEL MUSEUM 安國店','','07:00 開始營業'],
+['','🛍️','③ 三清洞（逛街吃吃喝喝）'],
+['','🛏️','④ 廣藏市場（買棉被）','','09:00–18:00，速戰速決'],
+['','🥘','晚餐 ① 仁寺洞瓦罐麵疙瘩','m','與姑姑用餐，三選一','대한민국 서울특별시 종로구 인사동8길 14-1'],
+['','🍜','晚餐 ② 無垢屋（安國站）','m','','서울 종로구 율곡로1길 7 1F'],
+['','🍴','晚餐 ③ 姑姑帶吃當地美食','m'],
+['晚上','🥐','逛益善洞，買自然島鹽可頌','','','서울 종로구 수표로28길 21-17 1F'],
+['','🍻','宵夜參考｜鐘路三街布帳馬車、西巡邏街','m']]},
+{t:'Day 3｜12/5（六）解放村・聖水洞',icon:'🏘️',items:[
+['','🏪','早餐｜民宿附近便利超商','m'],
+['','🚇','紫線→藍線→龍山 02 公車','','抵達解放村五岔路口'],
+['上午','🛒','解放村新興市場'],
+['','🚕','解放村 → 聖水洞','','車程約 40 分鐘'],
+['','🥔','午餐｜소문난성수감자탕','m','祖傳三代馬鈴薯燉肉湯'],
+['下午','🛍️','聖水洞逛街'],
+['','🥐','ETRE BAKE HOUSE','','好吃的鹽可頌'],
+['','🍝','晚餐｜蛤蠣刀削麵 或 水芹菜牛肉湯','m','二選一'],
+['晚上','🌳','首爾林逛逛','e']]},
+{t:'Day 4｜12/6（日）醫美・明洞',icon:'💉',items:[
+['','🍞','早餐簡單吃','m'],
+['10:30','🏥','醫美行程','','結束後避免日曬與搓揉，帶口罩帽子'],
+['','🍲','午餐｜雞林辣雞湯','m','15:30–16:30 休息；術後辣食先問醫師','서울 종로구 돈화문로4길 39'],
+['下午','🛍️','逛街｜乙支路、明洞'],
+['','🥩','晚餐｜山清'+U,'m','可訂位，建議先訂','','e']]},
+{t:'Day 5｜12/7（一）賦歸',icon:'🛫',items:[
+['10:30','🧳','抵達仁川機場','','前一晚先整理好行李'],
+['13:50','✈️','仁川機場 T2 起飛','','15:55 抵達桃園機場 T2'],
+['','🚄','搭高鐵賦歸','e']]}
+];
+var info=[
+['🚄 12/3 去程高鐵',['高雄出發 06:15（童上車）','台中出發 07:25（薇、秀上車）','抵達桃園高鐵站 08:08','桃園機場 08:30 與韋心會合']],
+['✈️ 去程航班','12/3（四）11:05 桃園機場 T2 → 14:40 仁川機場 T2'],
+['✈️ 回程航班','12/7（一）13:50 仁川機場 T2 → 15:55 桃園機場 T2'],
+['🚐 機場接送','KKday 九人座包車，已付全額，約 15:30 出仁川機場'],
+['🏠 民宿',STAY]];
+var foods=[
+['Day 1','양화돌판삼겹'+OK,'19:00 晚餐','','紫線梧木橋站 1 號出口，再走 300 公尺。'],
+['Day 2','respirerbakery','早餐・景福宮站 3 號出口','서울 종로구 효자로13길 40-7','咖啡店名稱 레스피레。'],
+['Day 2','LONDON BAGEL MUSEUM 安國店','貝果','','07:00 開始營業。'],
+['Day 2','仁寺洞瓦罐麵疙瘩','晚餐選項','대한민국 서울특별시 종로구 인사동8길 14-1','熱呼呼的麵疙瘩（수제비），適合冬天暖身。'],
+['Day 2','無垢屋','晚餐選項・安國站','서울 종로구 율곡로1길 7 1F','蔘雞湯名店，湯與雞肉分開上桌，用餐空間是韓屋。熱門時段要排隊。'],
+['Day 2','自然島鹽可頌','益善洞買麵包','서울 종로구 수표로28길 21-17 1F','鹽可頌一袋 4 顆，冷掉也鬆軟，常排隊。'],
+['Day 3','소문난성수감자탕','午餐・聖水洞','','祖傳三代馬鈴薯燉肉湯。','地址請在 Naver Map 確認。'],
+['Day 3','ETRE BAKE HOUSE','聖水洞麵包','','好吃的鹽可頌。','地址請在 Naver Map 確認。'],
+['Day 3','蛤蠣刀削麵／水芹菜牛肉湯','晚餐二選一','','','店名還沒決定。'],
+['Day 4','雞林辣雞湯','午餐','서울 종로구 돈화문로4길 39','鐘路老字號辣燉雞（계림 닭도리탕 원조），約 50 年歷史。','15:30–16:30 休息。我推測是這間，請確認；術後辣食先問醫師。'],
+['Day 4','山清'+U,'晚餐・可訂位','','','還沒確認分店，訂位時一併確認地址。']];
+var views=[
+['1 景','昌德宮全景','安國站 2 號出口直走約 300 公尺到觀光案內所，從旁邊斜坡走上去即第 1 景。'],
+['2 景','園西洞工房路','依一般介紹，我沒有在查到的資料中核對到。'],
+['3 景','嘉會洞 11 號一帶','上坡走到牆邊，往下拍。'],
+['4 景','嘉會洞 31 號山坡','可俯瞰北村韓屋村屋頂。'],
+['5 景','嘉會洞小巷路','最經典的坡道，遠方可見首爾塔，很難拍到空景。'],
+['6 景','嘉會洞小巷路','與第 5 景同一條巷，視角不同。'],
+['7 景','嘉會洞 31 番地',''],
+['8 景','三清洞石階路','']];
+var tips=[
+['🌡️ 天氣','12 月首爾約 -5～3°C，帶保暖衣物與暖暖包。'],
+['⏰ Day 2 下午四個景點','不一定全部都走，順序可依當天狀況調整。北村 17:00 前、廣藏市場 18:00 前，冬天約 17:20 日落。'],
+['💉 Day 4','醫美後依醫囑調整飲食與防曬；午餐雞林辣雞湯是辣食，先問醫師。'],
+['🚇 交通','準備 T-money，或用 Naver Map／Kakao Map 查大眾運輸。']];
+var todo=['山清訂位（Day 4）','Day 2 晚餐三選一（與姑姑）','Day 3 晚餐店名（蛤蠣刀削麵／水芹菜牛肉湯）','橡子咖啡等未確認店家的 Naver Map 資料'];
+var tabs=document.getElementById('tabs'),main=document.getElementById('main');
+function map(a){return a?'<span class="d"><a href="https://map.naver.com/p/search/'+encodeURIComponent(a)+'" target="_blank" rel="noopener">📍 '+a+'</a></span>':''}
+function add(id,label,html){
+var b=document.createElement('button');b.textContent=label;b.setAttribute('role','tab');b.dataset.id=id;b.onclick=function(){show(id)};tabs.appendChild(b);
+var s=document.createElement('section');s.id=id;s.innerHTML=html;main.appendChild(s)}
+add('plan','📅 行程','<h2>每日行程</h2>'+days.map(function(d){
+return '<details'+(d.open?' open':'')+'><summary><span>'+d.icon+' '+d.t+'</span></summary><ol>'+d.items.map(function(i){
+return '<li class="'+(i[3]==='m'?'meal':i[3]==='e'?'end':'')+'">'+(i[0]?'<span class="t">'+i[0]+'</span>':'')+i[1]+' '+i[2]+(i[4]?'<span class="d">'+i[4]+'</span>':'')+map(i[5])+'</li>'}).join('')+'</ol></details>'}).join(''));
+add('info','✈️ 交通住宿','<h2>交通與住宿</h2>'+info.map(function(f){return '<div class="card"><h3>'+f[0]+'</h3>'+(Array.isArray(f[1])?'<p>'+f[1].join('<br>')+'</p>':'<p>'+f[1]+'</p>')+(f[0].indexOf('民宿')>0?map(f[1]):'')+'</div>'}).join(''));
+add('food','🍜 美食','<h2>美食清單</h2>'+foods.map(function(f){return '<div class="card"><h3>'+f[1]+'</h3><div class="m"><span class="pill">'+f[0]+'</span>'+f[2]+'</div>'+map(f[3])+(f[4]?'<p>'+f[4]+'</p>':'')+(f[5]?'<div class="warn">'+f[5]+'</div>':'')+'</div>'}).join(''));
+add('view','🏘️ 北村八景','<h2>北村八景</h2>'+views.map(function(v){return '<div class="card"><h3>'+v[1]+'</h3><div class="m"><span class="pill">'+v[0]+'</span></div>'+(v[2]?'<p>'+v[2]+'</p>':'')+'</div>'}).join('')+'<div class="warn">第 5、6 景的上坡下坡順序各網站說法不一，請以安國站 2 號出口觀光案內所（或 3 號出口北村文化中心）拿到的地圖為準。全部走完約 2～2.5 小時，時間不夠就看 1～6 景。這裡是住宅區，請放輕聲音。</div>');
+add('tips','🧳 提醒','<h2>旅遊小提醒</h2>'+tips.map(function(t){return '<div class="card"><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>'}).join('')+'<h2>還沒確認的項目</h2><div class="card"><p>'+todo.map(function(t){return '☐ '+t}).join('<br>')+'</p></div>');
+function show(id){
+tabs.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.id===id)});
+main.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===id)});
+try{history.replaceState(null,'','#'+id)}catch(e){}window.scrollTo(0,0)}
+var h=location.hash.slice(1);show(document.getElementById(h)?h:'plan');
+</script>
+</body>
+</html>
